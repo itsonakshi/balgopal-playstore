@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backend Admin — Manage APK Link</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --green: #01875f;
+      --green-dark: #056449;
+      --green-soft: #e6f4ea;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --border: #dadce0;
+      --text: #202124;
+      --muted: #5f6368;
+      --warn: #b06000;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid #e8eaed;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .topbar-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .container {
+      max-width: 780px;
+      margin: 32px auto;
+      padding: 0 18px 64px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #e8eaed;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .hidden { display: none !important; }
+    .login-card {
+      max-width: 420px;
+      margin: 72px auto;
+      text-align: center;
+    }
+    .login-card h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+    .login-card p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .stat-box {
+      background: #f8f9fa;
+      border: 1px solid #e8eaed;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat-box .lbl {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .stat-box .val {
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(1, 135, 95, 0.14);
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .hint.ok { color: var(--green); font-weight: 500; }
+    .hint.warn { color: var(--warn); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      background: var(--green);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--green-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--green);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--green-soft); }
+    .status-msg {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      min-height: 20px;
+    }
+    .status-msg.ok { color: var(--green); }
+    .status-msg.err { color: #c5221f; }
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 16px;
+      border-top: 1px solid #e8eaed;
+    }
+    @media (max-width: 640px) {
+      .stats-row, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1>APK Backend Admin</h1>
+    <div class="topbar-actions">
+      <a class="btn btn-outline" href="/" target="_blank" rel="noopener noreferrer">Open User Page</a>
+      <button class="btn btn-outline hidden" id="logoutBtn" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Login View -->
+    <section class="card login-card" id="loginCard">
+      <h2>Admin Sign In</h2>
+      <p>Backend Google Drive APK link sirf yahan se manage hota hai.</p>
+      <form id="loginForm">
+        <div class="field" style="text-align:left;">
+          <label for="adminPassword">Admin Password</label>
+          <input type="password" id="adminPassword" placeholder="Enter backend password" required />
+        </div>
+        <button class="btn" style="width:100%;" type="submit">Sign In</button>
+        <div class="status-msg err" id="loginError"></div>
+      </form>
+    </section>
+
+    <!-- Dashboard View -->
+    <section class="card hidden" id="dashboardCard">
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="lbl">Backend Downloads</div>
+          <div class="val" id="statTotalDownloads">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="lbl">Drive APK Status</div>
+          <div class="val" id="statDriveStatus">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="lbl">Last Download</div>
+          <div class="val" id="statLastDownload" style="font-size:13.5px;margin-top:8px;">Never</div>
+        </div>
+      </div>
+
+      <form id="configForm">
+        <div class="field">
+          <label for="driveApkUrl">Google Drive APK Share Link (Backend Only — Hidden from Users) *</label>
+          <input type="text" id="driveApkUrl" placeholder="https://drive.google.com/file/d/YOUR_FILE_ID/view?usp=sharing" required />
+          <div class="hint" id="driveHint">Google Drive par file ko "Anyone with the link → Viewer" set karein.</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="appName">App Name</label>
+            <input type="text" id="appName" required />
+          </div>
+          <div class="field">
+            <label for="developerName">Developer Name</label>
+            <input type="text" id="developerName" required />
+          </div>
+          <div class="field">
+            <label for="version">Version</label>
+            <input type="text" id="version" />
+          </div>
+          <div class="field">
+            <label for="fileSize">File Size</label>
+            <input type="text" id="fileSize" />
+          </div>
+          <div class="field">
+            <label for="downloads">Downloads Label (Public)</label>
+            <input type="text" id="downloads" />
+          </div>
+          <div class="field">
+            <label for="rating">Rating</label>
+            <input type="text" id="rating" />
+          </div>
+          <div class="field">
+            <label for="requiresAndroid">Requires Android</label>
+            <input type="text" id="requiresAndroid" />
+          </div>
+          <div class="field">
+            <label for="packageName">Package Name</label>
+            <input type="text" id="packageName" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="iconUrl">App Icon URL</label>
+          <input type="text" id="iconUrl" placeholder="./assets/icon.svg or https://..." />
+        </div>
+
+        <div class="field">
+          <label for="screenshots">Screenshots URLs (one per line)</label>
+          <textarea id="screenshots" rows="3"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="aboutShort">Short Description</label>
+          <textarea id="aboutShort" rows="2"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="whatsNew">What's New (one bullet per line)</label>
+          <textarea id="whatsNew" rows="3"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="sha256">Optional SHA-256 Checksum</label>
+          <input type="text" id="sha256" />
+        </div>
+
+        <div class="status-msg" id="saveStatus"></div>
+
+        <div class="actions">
+          <a class="btn btn-outline" href="/api/download" target="_blank" rel="noopener noreferrer">Test Download Endpoint</a>
+          <button class="btn" type="submit">Save Backend Config</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const TOKEN_KEY = "playstore_admin_token";
+      const $ = (id) => document.getElementById(id);
+
+      function getToken() {
+        return sessionStorage.getItem(TOKEN_KEY) || "";
+      }
+
+      function setToken(t) {
+        if (t) sessionStorage.setItem(TOKEN_KEY, t);
+        else sessionStorage.removeItem(TOKEN_KEY);
+      }
+
+      function showLoggedIn(yes) {
+        $("loginCard").classList.toggle("hidden", yes);
+        $("dashboardCard").classList.toggle("hidden", !yes);
+        $("logoutBtn").classList.toggle("hidden", !yes);
+      }
+
+      function populateForm(data) {
+        const cfg = data.config || {};
+        const stats = data.stats || {};
+        $("statTotalDownloads").textContent = stats.totalDownloads || 0;
+        $("statDriveStatus").textContent = data.detectedDriveFileId ? "Connected" : "Not Set";
+        $("statDriveStatus").style.color = data.detectedDriveFileId ? "#01875f" : "#b06000";
+        $("statLastDownload").textContent = stats.lastDownloadAt
+          ? new Date(stats.lastDownloadAt).toLocaleString()
+          : "Never";
+
+        $("driveApkUrl").value = cfg.driveApkUrl || "";
+        $("appName").value = cfg.appName || "";
+        $("developerName").value = cfg.developerName || "";
+        $("version").value = cfg.version || "";
+        $("fileSize").value = cfg.fileSize || "";
+        $("downloads").value = cfg.downloads || "";
+        $("rating").value = cfg.rating || "";
+        $("requiresAndroid").value = cfg.requiresAndroid || "";
+        $("packageName").value = cfg.packageName || "";
+        $("iconUrl").value = cfg.iconUrl || "";
+        $("screenshots").value = (cfg.screenshots || []).join("\n");
+        $("aboutShort").value = cfg.aboutShort || "";
+        $("whatsNew").value = (cfg.whatsNew || []).join("\n");
+        $("sha256").value = cfg.sha256 || "";
+
+        const hint = $("driveHint");
+        if (data.detectedDriveFileId) {
+          hint.className = "hint ok";
+          hint.textContent = "✓ Drive File ID detected on backend: " + data.detectedDriveFileId;
+        } else {
+          hint.className = "hint warn";
+          hint.textContent = 'Valid Google Drive link paste karein aur "Anyone with the link → Viewer" rakhein.';
+        }
+      }
+
+      async function loadAdminConfig() {
+        const token = getToken();
+        if (!token) return showLoggedIn(false);
+
+        const res = await fetch("/api/admin/config", {
+          headers: { Authorization: "Bearer " + token },
+        });
+        if (res.status === 401) {
+          setToken("");
+          return showLoggedIn(false);
+        }
+        const data = await res.json();
+        populateForm(data);
+        showLoggedIn(true);
+      }
+
+      $("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        $("loginError").textContent = "";
+        const res = await fetch("/api/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: $("adminPassword").value }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.token) {
+          $("loginError").textContent = data.error || "Login failed";
+          return;
+        }
+        setToken(data.token);
+        $("adminPassword").value = "";
+        loadAdminConfig();
+      });
+
+      $("logoutBtn").addEventListener("click", async () => {
+        const token = getToken();
+        if (token) {
+          await fetch("/api/admin/logout", {
+            method: "POST",
+            headers: { Authorization: "Bearer " + token },
+          }).catch(() => {});
+        }
+        setToken("");
+        showLoggedIn(false);
+      });
+
+      $("configForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const status = $("saveStatus");
+        status.className = "status-msg";
+        status.textContent = "Saving...";
+
+        const payload = {
+          driveApkUrl: $("driveApkUrl").value.trim(),
+          appName: $("appName").value.trim(),
+          developerName: $("developerName").value.trim(),
+          version: $("version").value.trim(),
+          fileSize: $("fileSize").value.trim(),
+          downloads: $("downloads").value.trim(),
+          rating: $("rating").value.trim(),
+          requiresAndroid: $("requiresAndroid").value.trim(),
+          packageName: $("packageName").value.trim(),
+          iconUrl: $("iconUrl").value.trim(),
+          screenshots: $("screenshots").value.split("\n").map((s) => s.trim()).filter(Boolean),
+          aboutShort: $("aboutShort").value.trim(),
+          whatsNew: $("whatsNew").value.split("\n").map((s) => s.trim()).filter(Boolean),
+          sha256: $("sha256").value.trim(),
+        };
+
+        const res = await fetch("/api/admin/config", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + getToken(),
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          status.className = "status-msg err";
+          status.textContent = data.error || "Failed to save";
+          return;
+        }
+        status.className = "status-msg ok";
+        status.textContent = "✓ Saved! User page par ab updated details aur naya backend APK download link active hai.";
+        loadAdminConfig();
+      });
+
+      loadAdminConfig();
+    })();
+  </script>
+</body>
+</html>

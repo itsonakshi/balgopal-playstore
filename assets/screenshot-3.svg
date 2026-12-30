@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="s3bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f2937"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#s3bg)"/>
+  <text x="180" y="64" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="24" font-weight="700" fill="#ffffff">True Dark Mode</text>
+  <text x="180" y="92" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="14" fill="#94a3b8">Easy on eyes &amp; battery saver</text>
+  <rect x="38" y="124" width="284" height="540" rx="34" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <rect x="132" y="138" width="96" height="8" rx="4" fill="#334155"/>
+  <text x="64" y="186" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700" fill="#f8fafc">Quick Notes</text>
+  <rect x="60" y="212" width="240" height="114" rx="18" fill="#1e293b"/>
+  <rect x="78" y="232" width="68" height="20" rx="10" fill="#065f46"/>
+  <text x="112" y="246" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#6ee7b7">Pinned</text>
+  <text x="78" y="278" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="600" fill="#f1f5f9">Launch Checklist</text>
+  <text x="78" y="302" font-family="Inter,system-ui,sans-serif" font-size="12" fill="#94a3b8">Upload signed APK • Test download</text>
+
+  <rect x="60" y="344" width="240" height="96" rx="18" fill="#1e293b"/>
+  <text x="78" y="376" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="600" fill="#f1f5f9">Product Ideas</text>
+  <text x="78" y="400" font-family="Inter,system-ui,sans-serif" font-size="12" fill="#94a3b8">Home widgets, voice notes, tags</text>
+  <text x="78" y="422" font-family="Inter,system-ui,sans-serif" font-size="10.5" fill="#64748b">Updated 2m ago</text>
+
+  <rect x="60" y="458" width="240" height="96" rx="18" fill="#1e293b"/>
+  <text x="78" y="490" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="600" fill="#f1f5f9">Meeting Summary</text>
+  <text x="78" y="514" font-family="Inter,system-ui,sans-serif" font-size="12" fill="#94a3b8">Clean UX approved by everyone</text>
+  <text x="78" y="536" font-family="Inter,system-ui,sans-serif" font-size="10.5" fill="#64748b">Yesterday</text>
+</svg>

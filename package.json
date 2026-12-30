@@ -1,0 +1,12 @@
+{
+  "name": "playstore-apk-portal",
+  "version": "1.0.0",
+  "description": "Play Store-style Android APK download portal with backend-managed Google Drive link",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

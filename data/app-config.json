@@ -1,0 +1,101 @@
+{
+  "storeName": "App Store",
+  "appName": "BalGopal",
+  "developerName": "Bal Gopal",
+  "developerWebsite": "https://example.com",
+  "developerEmail": "support@example.com",
+  "category": "Productivity",
+  "tagline": "Fast, lightweight workspace for notes, tasks & offline tools.",
+  "driveApkUrl": "https://drive.google.com/file/d/REPLACE_WITH_YOUR_FILE_ID/view?usp=sharing",
+  "apkFileName": "NovaFlow-Pro-v2.4.1.apk",
+  "rating": "New",
+  "reviewCount": "12.4K reviews",
+  "fileSize": "25 MB",
+  "ageRating": "3+",
+  "ageLabel": "Everyone",
+  "downloads": "New",
+  "iconUrl": "./assets/icon.svg",
+  "screenshots": [
+    "./assets/screenshot-1.svg",
+    "./assets/screenshot-2.svg",
+    "./assets/screenshot-3.svg",
+    "./assets/screenshot-4.svg"
+  ],
+  "version": "Ver 1.0.1",
+  "updatedOn": "Dec 30, 2026",
+  "requiresAndroid": "Android 8.0 and up",
+  "packageName": "com.novastudio.novaflow",
+  "sha256": "",
+  "tags": [
+    "Productivity",
+    "Offline",
+    "Lightweight",
+    "No Ads"
+  ],
+  "whatsNew": [
+    "Faster cold startup and smoother scrolling across all screens",
+    "Added dark mode auto-sync with Android system theme",
+    "Improved offline backup and instant file export",
+    "Bug fixes and performance improvements"
+  ],
+  "aboutShort": "Stay organized every day with fast offline notes, smart task reminders, and clean zero-clutter design built for Android.",
+  "aboutFull": [
+    "NovaFlow Pro is a clean, ultra-lightweight productivity app crafted for Android phones and tablets. Keep your daily plans, quick ideas, and checklists synced locally with zero lag.",
+    "Key highlights:",
+    "• Instant offline access — works anywhere without internet\n• Minimal, battery-friendly interface designed for one-handed use\n• Custom folders, tags, and quick search\n• Smart reminders and daily focus summary\n• Encrypted local backup & easy export",
+    "Always make sure you download updates only from this official app page."
+  ],
+  "dataSafety": [
+    {
+      "icon": "share",
+      "title": "No data shared with third parties",
+      "detail": "The developer says this app doesn't share user data with other companies or organizations."
+    },
+    {
+      "icon": "lock",
+      "title": "Data is encrypted in transit",
+      "detail": "All downloads and connections use modern HTTPS encryption."
+    },
+    {
+      "icon": "shield",
+      "title": "Official direct package",
+      "detail": "Download the original APK package without third-party ad redirects."
+    }
+  ],
+  "ratingDistribution": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 10,
+    "5": 84
+  },
+  "reviews": [
+    {
+      "name": "Aarav Sharma",
+      "initials": "A",
+      "color": "#1a73e8",
+      "rating": 5,
+      "date": "December 22, 2026",
+      "text": "Super smooth and clean UI. Installed the APK quickly and everything worked right away on my Android 14 phone.",
+      "helpfulCount": 142
+    },
+    {
+      "name": "Priya Verma",
+      "initials": "P",
+      "color": "#01875f",
+      "rating": 5,
+      "date": "December 15, 2026",
+      "text": "Love how lightweight it is. No unnecessary ads or bloated permissions, and the dark theme looks amazing.",
+      "helpfulCount": 89
+    },
+    {
+      "name": "Rohan Patel",
+      "initials": "R",
+      "color": "#b06000",
+      "rating": 4,
+      "date": "December 2, 2026",
+      "text": "Very reliable daily app. Would love to see home screen widgets in the next update, otherwise solid 5 stars!",
+      "helpfulCount": 41
+    }
+  ]
+}

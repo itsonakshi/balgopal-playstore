@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="s4bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#115e59"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#s4bg)"/>
+  <text x="180" y="64" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="24" font-weight="700" fill="#ffffff">Offline First</text>
+  <text x="180" y="92" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="14" fill="#ccfbf1">Zero lag, works everywhere</text>
+  <rect x="38" y="124" width="284" height="540" rx="34" fill="#ffffff"/>
+  <rect x="132" y="138" width="96" height="8" rx="4" fill="#e8eaed"/>
+  <text x="64" y="186" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700" fill="#202124">Backup &amp; Sync</text>
+  <!-- Shield Icon -->
+  <circle cx="180" cy="274" r="52" fill="#e6f4ea"/>
+  <path d="M180 240l28 12v22c0 18-12 31-28 36-16-5-28-18-28-36v-22l28-12z" fill="#01875f"/>
+  <path d="M168 274l8 8 16-17" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="180" y="356" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="17" font-weight="700" fill="#202124">Encrypted Local Vault</text>
+  <text x="180" y="380" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12.5" fill="#5f6368">Your files stay private on your device</text>
+  <!-- Rows -->
+  <rect x="60" y="416" width="240" height="56" rx="14" fill="#f8f9fa" stroke="#e8eaed"/>
+  <text x="80" y="449" font-family="Inter,system-ui,sans-serif" font-size="13.5" font-weight="500" fill="#202124">Offline Mode</text>
+  <rect x="242" y="432" width="42" height="24" rx="12" fill="#01875f"/>
+  <circle cx="272" cy="444" r="9" fill="#ffffff"/>
+
+  <rect x="60" y="486" width="240" height="56" rx="14" fill="#f8f9fa" stroke="#e8eaed"/>
+  <text x="80" y="519" font-family="Inter,system-ui,sans-serif" font-size="13.5" font-weight="500" fill="#202124">Auto Local Backup</text>
+  <rect x="242" y="502" width="42" height="24" rx="12" fill="#01875f"/>
+  <circle cx="272" cy="514" r="9" fill="#ffffff"/>
+
+  <rect x="60" y="556" width="240" height="44" rx="12" fill="#01875f"/>
+  <text x="180" y="583" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="600" fill="#ffffff">Backup Now</text>
+</svg>
