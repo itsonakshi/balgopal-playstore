@@ -146,6 +146,34 @@ function resolveDownloadUrl(rawUrl) {
   return "";
 }
 
+const assetHashCache = new Map(); // filePath -> { key, hash }
+
+function getFileVersionHash(filePath) {
+  try {
+    const stat = fs.statSync(filePath);
+    const key = `${stat.size}:${stat.mtimeMs}`;
+    const cached = assetHashCache.get(filePath);
+    if (cached && cached.key === key) return cached.hash;
+    const hash = crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex").slice(0, 10);
+    assetHashCache.set(filePath, { key, hash });
+    return hash;
+  } catch {
+    return "";
+  }
+}
+
+function withAssetVersion(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") return rawUrl;
+  const trimmed = rawUrl.trim();
+  const cleanPath = trimmed.split(/[?#]/)[0];
+  if (!/^(\.\/|\/)assets\//i.test(cleanPath)) return trimmed;
+  const safeName = path.basename(decodeURIComponent(cleanPath.replace(/^(\.\/|\/)assets\//i, "")));
+  const filePath = path.resolve(ASSETS_DIR, safeName);
+  if (!filePath.startsWith(ASSETS_DIR + path.sep)) return trimmed;
+  const hash = getFileVersionHash(filePath);
+  return hash ? `${cleanPath}?v=${hash}` : trimmed;
+}
+
 /**
  * Strip secret/backend-only fields before sending to public frontend!
  */
@@ -154,6 +182,10 @@ function toPublicConfig(cfg) {
   const effectiveUrl = getEffectiveDriveUrl(cfg);
   return {
     ...safePublic,
+    iconUrl: withAssetVersion(safePublic.iconUrl),
+    screenshots: Array.isArray(safePublic.screenshots)
+      ? safePublic.screenshots.map(withAssetVersion)
+      : safePublic.screenshots,
     downloadReady: Boolean(resolveDownloadUrl(effectiveUrl)),
     downloadEndpoint: "/api/download",
   };
@@ -227,17 +259,26 @@ function requireAdmin(req) {
   return true;
 }
 
-function serveFile(res, filePath, contentType) {
+function serveFile(req, res, filePath, contentType) {
   fs.readFile(filePath, (err, data) => {
     if (err) {
       res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
       res.end("Not found");
       return;
     }
-    res.writeHead(200, {
+    const etag = `"${crypto.createHash("sha1").update(data).digest("hex").slice(0, 16)}"`;
+    const headers = {
       "Content-Type": contentType,
+      "Cache-Control": "no-cache",
+      ETag: etag,
       "X-Content-Type-Options": "nosniff",
-    });
+    };
+    if (req.headers["if-none-match"] === etag) {
+      res.writeHead(304, headers);
+      res.end();
+      return;
+    }
+    res.writeHead(200, headers);
     res.end(data);
   });
 }
@@ -371,7 +412,7 @@ const server = http.createServer(async (req, res) => {
     // 7. Static allowlisted files
     if (method === "GET" && STATIC_FILES.has(pathname)) {
       const entry = STATIC_FILES.get(pathname);
-      return serveFile(res, entry.file, entry.type);
+      return serveFile(req, res, entry.file, entry.type);
     }
 
     // 8. Static /assets/* files (with strict path traversal protection)
@@ -388,7 +429,7 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(404, { "Content-Type": "text/plain" });
         return res.end("Not found");
       }
-      return serveFile(res, filePath, mime);
+      return serveFile(req, res, filePath, mime);
     }
 
     res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
